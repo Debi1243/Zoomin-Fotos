@@ -3,7 +3,7 @@ import DepthGallery from "@/components/photos/DepthGallery";
 import { ButtonLink, WhatsAppButton } from "@/components/ui/Button";
 import { photoCategories, realPhotos, waLink } from "@/lib/data";
 
-const description = "Every photograph from Zoomin Fotos, Bhubaneswar, in one 3D scrolling portfolio: weddings, pre-wedding, portraits, maternity, events and commercial work.";
+const description = "The Zoomin Fotos portfolio, Bhubaneswar, in one 3D scroll: weddings, pre-wedding, portraits, maternity, events, commercial and wildlife.";
 
 /**
  * A 3D portfolio to send clients who ask to see our work. It is left out of the menu and the
@@ -39,7 +39,7 @@ export default function WorkPage() {
             Our work, <em className="text-accent">in 3D</em>
           </h1>
           <p className="mt-3 text-sm text-muted md:text-lead md:mt-4">
-            {realPhotos.length} photographs from our weddings, sessions and shoots. Scroll down to see them all, and tap any photo to see it full size.
+            {realPhotos.length} images: weddings, sessions, shoots and a small wildlife collection. Scroll down to see them all, and tap any photo to see it full size.
           </p>
         </div>
 

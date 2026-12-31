@@ -412,7 +412,7 @@ export const reasons = [
   },
   {
     title: "Consistent quality",
-    text: "Every photograph on this site is our own, from real weddings and shoots in Odisha. No stock images, ever.",
+    text: "Our wedding galleries come from real weddings we have photographed across Odisha, so you can see how we cover a full day.",
   },
 ];
 

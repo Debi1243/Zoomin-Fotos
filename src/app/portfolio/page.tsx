@@ -48,7 +48,7 @@ export default function PortfolioPage() {
         label="Portfolio"
         crumbs={[]}
         title="Our photography portfolio"
-        intro="Every photograph here is our own, from real weddings, sessions and shoots in Odisha. Start with a wedding day told chapter by chapter, or browse by category."
+        intro="Real weddings, sessions and shoots from across Odisha, along with a small wildlife collection. Start with a wedding day told chapter by chapter, or browse by category."
       >
         <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
           {[
