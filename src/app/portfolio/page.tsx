@@ -6,7 +6,7 @@ import ClosingCta from "@/components/sections/ClosingCta";
 import FilmGrid from "@/components/sections/FilmGrid";
 import SectionHeader from "@/components/ui/SectionHeader";
 import JsonLd from "@/components/shared/JsonLd";
-import { brand, collections, photosIn, realPhotos, services, videos, type ServiceSlug } from "@/lib/data";
+import { brand, collections, photoCategories, photosIn, realPhotos, videos, type PhotoCategory } from "@/lib/data";
 import { absoluteUrl } from "@/lib/site";
 
 const title = `Wedding & Photography Portfolio, ${brand.city}`;
@@ -20,26 +20,26 @@ export const metadata: Metadata = {
 };
 
 /** Category names as couples and clients search for them. */
-const labels: Partial<Record<ServiceSlug, string>> = {
+const labels: Partial<Record<PhotoCategory, string>> = {
   "pre-wedding": "Pre-weddings",
   "maternity-newborn": "Kids & Newborn",
 };
 
 /** Where the cross-category collections sit among the service filters. */
-const order: string[] = ["weddings", "pre-wedding", "haldi-mehendi", "candid", "portraits", "maternity-newborn", "events", "commercial"];
+const order: string[] = ["weddings", "pre-wedding", "haldi-mehendi", "candid", "portraits", "maternity-newborn", "events", "commercial", "wildlife"];
 
 export default function PortfolioPage() {
   // Real photographs lead; placeholder frames follow until they are replaced.
-  const shown = services.flatMap((s) => photosIn(s.slug));
+  const shown = photoCategories.flatMap((s) => photosIn(s.slug));
   const ordered = [...shown.filter((p) => p.src), ...shown.filter((p) => !p.src)];
-  const byService: Filter[] = services.map((s) => ({ slug: s.slug, label: labels[s.slug] ?? s.title, count: photosIn(s.slug).length }));
+  const byCategory: Filter[] = photoCategories.map((s) => ({ slug: s.slug, label: labels[s.slug] ?? s.title, count: photosIn(s.slug).length }));
   const byCollection: Filter[] = collections.map((c) => {
     const ids = c.ids.filter((id) => realPhotos.some((p) => p.id === id));
     return { slug: c.slug, label: c.label, count: ids.length, ids };
   });
   const filters: Filter[] = [
     { slug: "all", label: "All", count: ordered.length },
-    ...[...byService, ...byCollection].filter((f) => f.count > 0).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug)),
+    ...[...byCategory, ...byCollection].filter((f) => f.count > 0).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug)),
   ];
 
   return (

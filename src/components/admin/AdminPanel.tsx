@@ -5,7 +5,7 @@ import { WarningCircleIcon as CircleAlert, CheckCircleIcon as CircleCheck, Image
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/forms/Field";
 import { cn } from "@/lib/cn";
-import { services, type Photo, type ServiceSlug, type Tone, type Video } from "@/lib/data";
+import { photoCategories, type Photo, type PhotoCategory, type Tone, type Video } from "@/lib/data";
 import { commitChange, GitHubError, isPublished, loadContent, rawUrl, verifyToken, type Change } from "@/lib/github";
 import VideoManager from "@/components/admin/VideoManager";
 import { CategorySelect, categoryName } from "@/components/admin/CategorySelect";
@@ -16,17 +16,18 @@ import { handlesProblem, parseHandles } from "@/lib/instagram";
 
 const DEFAULT_PLACE = "Odisha";
 
-const defaultTone: Record<ServiceSlug, Tone> = {
+const defaultTone: Record<PhotoCategory, Tone> = {
   weddings: "amber",
   "pre-wedding": "rose",
   portraits: "rose",
   "maternity-newborn": "rose",
   events: "ink",
   commercial: "amber",
+  wildlife: "sage",
 };
 
 
-type Pending = { key: string; file: File; preview: string; title: string; category: ServiceSlug; place: string; tags: string; tagsError?: string };
+type Pending = { key: string; file: File; preview: string; title: string; category: PhotoCategory; place: string; tags: string; tagsError?: string };
 type Publish = { sha: string; state: "waiting" | "live" | "slow" };
 
 const nextId = (list: Photo[]) => String(Math.max(18, ...list.map((p) => Number(p.id)).filter(Number.isFinite)) + 1).padStart(2, "0");
@@ -42,9 +43,9 @@ export default function AdminPanel() {
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [publish, setPublish] = useState<Publish | null>(null);
-  const [filter, setFilter] = useState<ServiceSlug | "all" | "featured">("all");
+  const [filter, setFilter] = useState<PhotoCategory | "all" | "featured">("all");
   const [confirming, setConfirming] = useState<string | null>(null);
-  const [batchCategory, setBatchCategory] = useState<ServiceSlug>("weddings");
+  const [batchCategory, setBatchCategory] = useState<PhotoCategory>("weddings");
   const fileInput = useRef<HTMLInputElement>(null);
 
   const signIn = useCallback(async (key: string, remember: boolean) => {
@@ -226,7 +227,7 @@ export default function AdminPanel() {
     );
   }
 
-  async function move(photo: Photo, category: ServiceSlug) {
+  async function move(photo: Photo, category: PhotoCategory) {
     await save(
       `Moving “${photo.title}”…`,
       ({ photos: current }) => ({
@@ -313,7 +314,7 @@ export default function AdminPanel() {
             <label htmlFor="batch-category" className="text-sm font-medium">
               Category for new photos
             </label>
-            <CategorySelect id="batch-category" value={batchCategory} onChange={setBatchCategory} className="mt-2 w-60" />
+            <CategorySelect id="batch-category" options={photoCategories} value={batchCategory} onChange={setBatchCategory} className="mt-2 w-60" />
           </div>
           <input
             ref={fileInput}
@@ -355,6 +356,7 @@ export default function AdminPanel() {
                           Category
                         </label>
                         <CategorySelect
+                          options={photoCategories}
                           id={`cat-${p.key}`}
                           value={p.category}
                           onChange={(category) => updatePending(p.key, { category })}
@@ -407,7 +409,7 @@ export default function AdminPanel() {
           Photos on the website
         </h2>
         <div role="group" aria-label="Show category" className="mt-5 flex flex-wrap gap-2">
-          {(["all", "featured", ...services.map((s) => s.slug)] as const).map((slug) => {
+          {(["all", "featured", ...photoCategories.map((s) => s.slug)] as const).map((slug) => {
             const count =
               slug === "all" ? photos.length : slug === "featured" ? photos.filter((p) => p.featured).length : photos.filter((p) => p.category === slug).length;
             return (
@@ -477,6 +479,7 @@ export default function AdminPanel() {
                       Category for {photo.title}
                     </label>
                     <CategorySelect
+                      options={photoCategories}
                       id={`move-${photo.id}`}
                       value={photo.category}
                       onChange={(category) => category !== photo.category && void move(photo, category)}

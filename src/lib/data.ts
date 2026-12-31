@@ -17,9 +17,14 @@ export type Aspect = "tall" | "portrait" | "landscape" | "square";
 export const serviceSlugs = ["weddings", "pre-wedding", "portraits", "maternity-newborn", "events", "commercial"] as const;
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
+/** Photo categories shown in the portfolio only: they have no service page, prices or booking option. */
+export const portfolioOnlySlugs = ["wildlife"] as const;
+export const photoCategorySlugs = [...serviceSlugs, ...portfolioOnlySlugs] as const;
+export type PhotoCategory = (typeof photoCategorySlugs)[number];
+
 export type Photo = {
   id: string;
-  category: ServiceSlug;
+  category: PhotoCategory;
   title: string;
   place: string;
   aspect: Aspect;
@@ -294,6 +299,12 @@ export const services: Service[] = [
   },
 ];
 
+/** Every photo category with its name: the services, then the portfolio-only categories. */
+export const photoCategories: { slug: PhotoCategory; title: string }[] = [
+  ...services.map(({ slug, title }) => ({ slug, title })),
+  { slug: "wildlife", title: "Wildlife" },
+];
+
 /**
  * Portfolio. Real photographs live in src/content/photos.json, which the admin page
  * (/admin) edits; their files are in /public/photos. The toned frames below stand in
@@ -317,7 +328,7 @@ const taggedSchema = z.array(z.string().regex(HANDLE_PATTERN)).max(MAX_TAGS).opt
 
 const photoSchema = z.object({
   id: z.string().min(1),
-  category: z.enum(serviceSlugs),
+  category: z.enum(photoCategorySlugs),
   title: z.string().min(1),
   place: z.string(),
   aspect: z.enum(["tall", "portrait", "landscape", "square"]),
@@ -528,10 +539,10 @@ export function getService(slug: string) {
 }
 
 /**
- * Photos for one service. Once a service has real photographs, its placeholder frames
+ * Photos for one category. Once a service has real photographs, its placeholder frames
  * are dropped; a service with none keeps its toned frames so the page is not empty.
  */
-export function photosIn(category: ServiceSlug) {
+export function photosIn(category: PhotoCategory) {
   const inCategory = photos.filter((p) => p.category === category);
   const real = inCategory.filter((p) => p.src);
   return real.length ? real : inCategory;

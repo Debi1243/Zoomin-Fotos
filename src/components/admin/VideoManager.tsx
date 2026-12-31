@@ -5,7 +5,7 @@ import { ArrowSquareOutIcon as ExternalLink, TrashIcon as Trash2 } from "@phosph
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/forms/Field";
 import { CategorySelect, categoryName } from "@/components/admin/CategorySelect";
-import type { ServiceSlug, Video } from "@/lib/data";
+import { services, type ServiceSlug, type Video } from "@/lib/data";
 import type { Change } from "@/lib/github";
 import { parseYouTubeId, youtubeThumb, youtubeUrl } from "@/lib/youtube";
 import { TagEditor, TagsField } from "@/components/admin/TagEditor";
@@ -127,7 +127,7 @@ export default function VideoManager({ videos, busy, save }: Props) {
               <label htmlFor="video-category" className="text-sm font-medium">
                 Category
               </label>
-              <CategorySelect id="video-category" value={category} onChange={setCategory} className="mt-2 h-12" />
+              <CategorySelect id="video-category" options={services} value={category} onChange={setCategory} className="mt-2 h-12" />
             </div>
           </div>
           <TagsField
@@ -177,6 +177,7 @@ export default function VideoManager({ videos, busy, save }: Props) {
                   </label>
                   <CategorySelect
                     id={`vmove-${video.id}`}
+                    options={services}
                     value={video.category}
                     onChange={(to) => to !== video.category && void move(video, to)}
                     disabled={busy}

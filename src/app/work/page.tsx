@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import DepthGallery from "@/components/photos/DepthGallery";
 import { ButtonLink, WhatsAppButton } from "@/components/ui/Button";
-import { realPhotos, services, waLink } from "@/lib/data";
+import { photoCategories, realPhotos, waLink } from "@/lib/data";
 
 const description = "Every photograph from Zoomin Fotos, Bhubaneswar, in one 3D scrolling portfolio: weddings, pre-wedding, portraits, maternity, events and commercial work.";
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   const filters = [
     { slug: "all" as const, label: "All", count: realPhotos.length },
-    ...services
+    ...photoCategories
       .map((s) => ({ slug: s.slug, label: s.title, count: realPhotos.filter((p) => p.category === s.slug).length }))
       .filter((f) => f.count > 0),
   ];
