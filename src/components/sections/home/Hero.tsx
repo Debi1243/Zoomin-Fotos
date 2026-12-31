@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CalendarCheckIcon, MapPinIcon, WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/ui/Button";
 import HeroScroll from "@/components/sections/home/HeroScroll";
-import { brand, formatRupees, pickPhotos, startingPrice, waLink, type ServiceSlug } from "@/lib/data";
+import { brand, formatRupees, pickPhotos, startingPrice, waLink, type PhotoCategory } from "@/lib/data";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -21,7 +21,7 @@ const SLIDES: { id: string; sm: string; md: string }[] = [
   { id: "91", sm: "56% 50%", md: "50% 50%" },
 ];
 
-const kind: Partial<Record<ServiceSlug, string>> = {
+const kind: Partial<Record<PhotoCategory, string>> = {
   weddings: "Weddings",
   "pre-wedding": "Pre-wedding",
   portraits: "Portraits",

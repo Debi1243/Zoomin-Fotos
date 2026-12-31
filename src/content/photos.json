@@ -721,5 +721,113 @@
     "aspect": "tall",
     "tone": "rose",
     "src": "/photos/events-singer-arms-wide.webp"
+  },
+  {
+    "id": "97",
+    "category": "wildlife",
+    "title": "White tiger, under the bamboo",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "sage",
+    "src": "/photos/wildlife-white-tiger-under-the-bamboo.webp"
+  },
+  {
+    "id": "98",
+    "category": "wildlife",
+    "title": "Squirrel monkey, up close",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "sage",
+    "src": "/photos/wildlife-squirrel-monkey-up-close.webp"
+  },
+  {
+    "id": "99",
+    "category": "wildlife",
+    "title": "Iguana, in orange and blue",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "amber",
+    "src": "/photos/wildlife-iguana-in-orange-and-blue.webp"
+  },
+  {
+    "id": "100",
+    "category": "wildlife",
+    "title": "Chimpanzee, deep in thought",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "sage",
+    "src": "/photos/wildlife-chimpanzee-deep-in-thought.webp"
+  },
+  {
+    "id": "101",
+    "category": "wildlife",
+    "title": "Crocodile, a toothy grin",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "amber",
+    "src": "/photos/wildlife-crocodile-a-toothy-grin.webp"
+  },
+  {
+    "id": "102",
+    "category": "wildlife",
+    "title": "Spotted deer, in dappled light",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "amber",
+    "src": "/photos/wildlife-spotted-deer-in-dappled-light.webp"
+  },
+  {
+    "id": "103",
+    "category": "wildlife",
+    "title": "Snake, beside a hollow log",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "amber",
+    "src": "/photos/wildlife-snake-beside-a-hollow-log.webp"
+  },
+  {
+    "id": "104",
+    "category": "wildlife",
+    "title": "Squirrel monkey, on the ropes",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "sage",
+    "src": "/photos/wildlife-squirrel-monkey-on-the-ropes.webp"
+  },
+  {
+    "id": "105",
+    "category": "wildlife",
+    "title": "Hippo, at breakfast",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "rose",
+    "src": "/photos/wildlife-hippo-at-breakfast.webp"
+  },
+  {
+    "id": "106",
+    "category": "wildlife",
+    "title": "Young chimpanzee, climbing",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "sage",
+    "src": "/photos/wildlife-young-chimpanzee-climbing.webp"
+  },
+  {
+    "id": "107",
+    "category": "wildlife",
+    "title": "Crocodile, resting on the sand",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "amber",
+    "src": "/photos/wildlife-crocodile-resting-on-the-sand.webp"
+  },
+  {
+    "id": "108",
+    "category": "wildlife",
+    "title": "Iguana, on the climb",
+    "place": "Odisha",
+    "aspect": "landscape",
+    "tone": "ink",
+    "src": "/photos/wildlife-iguana-on-the-climb.webp"
   }
 ]

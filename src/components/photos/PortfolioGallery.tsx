@@ -4,12 +4,12 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeftIcon as ArrowLeft, ArrowRightIcon as ArrowRight, XIcon as X } from "@phosphor-icons/react/dist/ssr";
 import PhotoFrame from "./PhotoFrame";
 import InstagramTags from "./InstagramTags";
-import type { Photo, ServiceSlug } from "@/lib/data";
+import type { Photo, PhotoCategory } from "@/lib/data";
 import { cn } from "@/lib/cn";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 /** A gallery filter: a service category, or a collection of photograph ids that cuts across them. */
-export type Filter = { slug: ServiceSlug | "all" | (string & {}); label: string; count: number; ids?: string[] };
+export type Filter = { slug: PhotoCategory | "all" | (string & {}); label: string; count: number; ids?: string[] };
 
 const ratio: Record<Photo["aspect"], number> = { tall: 3 / 2, portrait: 5 / 4, landscape: 2 / 3, square: 1 };
 

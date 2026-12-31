@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeftIcon as ArrowLeft, ArrowRightIcon as ArrowRight, XIcon as X } from "@phosphor-icons/react/dist/ssr";
-import type { Photo, ServiceSlug } from "@/lib/data";
+import type { Photo, PhotoCategory } from "@/lib/data";
 import { cn } from "@/lib/cn";
 
-type Filter = { slug: ServiceSlug | "all"; label: string; count: number };
+type Filter = { slug: PhotoCategory | "all"; label: string; count: number };
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const aspects: Record<Photo["aspect"], string> = { tall: "aspect-[2/3]", portrait: "aspect-[4/5]", landscape: "aspect-[3/2]", square: "aspect-square" };
@@ -43,7 +43,7 @@ export default function DepthGallery({ photos, filters }: { photos: Photo[]; fil
   const dialogRef = useRef<HTMLDialogElement>(null);
   const list = filter === "all" ? photos : photos.filter((p) => p.category === filter);
   const current = openIndex === null ? null : list[openIndex];
-  const labelOf = (slug: ServiceSlug) => filters.find((f) => f.slug === slug)?.label ?? "";
+  const labelOf = (slug: PhotoCategory) => filters.find((f) => f.slug === slug)?.label ?? "";
   const step = (d: number) => setOpenIndex((i) => (i === null ? i : (i + d + list.length) % list.length));
 
   useEffect(() => {
